@@ -1,0 +1,37 @@
+/* 星図室の道具：真鍮の縁、象牙の面、深い紺。寸法や操作領域は変えない。 */
+:root{--brass:#c5a56c;--brass-light:#eddbad;--brass-dark:#76603f}
+button{background:linear-gradient(155deg,#fffaf0 0%,#ece2cb 58%,#d7c7a6 100%);border-color:#b39b6c;box-shadow:inset 0 1px #ffffffa6,inset 0 -1px #84704b33,0 2px 5px #06112033;transition:background .16s,border-color .16s,box-shadow .16s}
+button:hover:not(:disabled){border-color:#e4c88d;box-shadow:inset 0 1px #fff8e566,0 3px 10px #050e2066,0 0 0 1px #c8aa6740}
+button:active:not(:disabled){box-shadow:inset 0 2px 5px #09182b50,0 1px 2px #0003}
+button:focus-visible,summary:focus-visible{outline:2px solid #f0d28c;outline-offset:3px}
+button:disabled{box-shadow:none;filter:saturate(.45);opacity:.5;cursor:default}
+#palette button,#mailboxButton,#verifyRequest,.accept-button,#verificationSubmit,#submitRequest,#submitCommission,.signal-test-controls button{background:linear-gradient(150deg,#36546b 0%,#20394f 48%,#14263c 100%);color:#f4e7c9;border-color:#b3935b;box-shadow:inset 0 1px #d7e8f326,inset 0 0 0 2px #0c192c70,0 3px 8px #040c1c66}
+#palette button:hover,#mailboxButton:hover,#verifyRequest:hover,.accept-button:hover,#verificationSubmit:hover,#submitRequest:hover{background:linear-gradient(150deg,#45647a,#29465e 55%,#1a3148);border-color:#eed69c}
+#palette button{border-radius:7px;text-shadow:0 1px 2px #08152999}
+#palette button small{color:#d4c6a8;letter-spacing:.06em;font-size:10px}
+#verifyAll{background:linear-gradient(145deg,#f1dfae,#d4b77d 50%,#b28d50);border-color:#e8cc8e;color:#17283b;box-shadow:inset 0 1px #fff6d9b3,inset 0 0 0 2px #8b693533,0 3px 9px #050f2266}
+.logic-tabs button{background:transparent;box-shadow:none;border-radius:0}
+.logic-tabs button[aria-selected=true]{background:linear-gradient(0deg,#c2a46c22,transparent);box-shadow:inset 0 -2px #ddc38b}
+#activeTaskBrief #currentRequest,#closeVerification{background:transparent;box-shadow:none;border-color:transparent}
+#currentRequest:hover:not(:disabled){color:#ffe9b2;box-shadow:none}
+#zoomControls{border-color:#a68b59;background:linear-gradient(160deg,#f7efdfef,#d8cbb1f0);box-shadow:inset 0 1px #fff9e9aa,0 4px 16px #040d2255}
+#zoomControls button{border-color:#b39c74;background:linear-gradient(#fff9ed,#e5d9c2);color:#23354c;box-shadow:inset 0 1px #fff9,0 1px 3px #1a29411a}
+#addInput{background:linear-gradient(145deg,#36536b,#162b42);border-color:#bca06a;color:#f1dfb8;box-shadow:inset 0 1px #dceaff30,0 3px 8px #0004}
+.node .body{stroke:#b79a65;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 3px 3px #030c1b70)}
+.node .node-inlay{fill:none;stroke:#947b4e66;stroke-width:.7}
+.node .node-symbol{fill:#203348;font-family:Georgia,'Yu Mincho',serif;filter:drop-shadow(0 1px 0 #fff6)}
+.node .gate-caption{letter-spacing:.08em;fill:#f4e2bb;font-weight:500}
+.node .port{fill:url(#finish-port);stroke:#f0dca4;stroke-width:1.5;filter:drop-shadow(0 1px 2px #061326cc)}
+.node .port-hit:hover+.port,.node [data-kind]:hover .port{stroke:#fff5d4;stroke-width:2.5}
+.node .badge{fill:#182d43;stroke:#d5b97d;stroke-width:1}
+.node .badge+text{fill:#f8e8bd;font-family:ui-monospace,monospace;font-weight:600}
+.node .hole-body{fill:#28223e;stroke:#c6a2e3;stroke-dasharray:5 3}
+.node:has(.hole-body) .node-symbol{fill:#ecdcf8}
+.node.selected .selection{stroke:#ccaff4;stroke-width:2;filter:none}
+.node.traced .body{stroke:#c9b2ee;stroke-width:2.5;filter:drop-shadow(0 0 5px #b49cd075)}
+.repair-port .port{stroke:#caa8fa;stroke-width:3}
+.signal-node-reached .body{stroke:#fff0bd;stroke-width:2.5;filter:drop-shadow(0 0 7px #e1c68c80)}
+.commission-filters button{background:linear-gradient(150deg,#2c4358,#14283d);color:#e2d8c3;border-color:#917d58}
+.commission-filters button[aria-pressed=true]{background:linear-gradient(145deg,#e5d09b,#b8955d);color:#182b3c}
+#board{border-color:#bea36c;box-shadow:inset 0 0 0 1px #f0d8a119,0 8px 30px #06122440}
+@media(prefers-reduced-motion:reduce){button{transition:none}}

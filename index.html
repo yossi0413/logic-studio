@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logic Studio · 学習ゲーム</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="atelier.css"><link rel="stylesheet" href="quiet-ui.css"><link rel="stylesheet" href="fullscreen-ui.css"><link rel="stylesheet" href="request-workflow.css"><link rel="stylesheet" href="finishes.css">
+<body>
+<img id="sceneBackground" src="assets/observatory-study.png" alt="" aria-hidden="true">
+<header id="logicBar"><nav class="logic-tabs" role="tablist" aria-label="論理式の表示"><button id="syntax" role="tab" aria-pressed="true">構造</button><button id="semantics" role="tab" aria-pressed="false">真偽</button></nav><div class="logic-expression"><div id="expression" aria-label="現在の論理式"></div></div><div class="logic-actions"><button id="verifyAll">真理値表</button><details id="menu">
+<summary>メニュー</summary>
+<div>
+<button data-action="group">グループ化して命名</button>
+<button data-action="ungroup">グループ解除</button>
+<button data-action="undo">元に戻す</button>
+<button data-action="redo">やり直す</button>
+<button data-action="save">JSON保存</button>
+<button data-action="recovery">自動保存から戻す</button>
+<button data-action="load">読み込み</button>
+<button data-action="mono">モノクロ切替</button>
+<button data-action="select">移動／範囲選択を切替</button>
+<button data-action="home">表示を戻す</button>
+<button data-action="reset">初期回路</button>
+</div>
+</details><small id="bottomSaveState"></small></div></header>
+<header id="atelierHeader"><div class="atelier-brand"><span class="brand-star" aria-hidden="true">✧</span><div><strong>Logic Studio</strong><small>論理式の実験室</small></div></div><nav class="place-tabs" aria-label="場所を切り替える"><button id="goLaboratory">実験室</button><button id="goCommissions">依頼受注</button></nav><span id="activeCommission"></span></header>
+<section id="gameHub" role="dialog" aria-modal="true" aria-label="依頼受注"><button id="closeMailbox" aria-label="依頼受注を閉じる" hidden>×</button><div class="hub-bar"><strong>Logic Studio</strong><span>考えて、つないで、確かめる。</span></div><div id="hubContent"></div></section>
+<header id="editorHeader" hidden>
+<small id="saveState" role="status"></small>
+<button id="backToList">依頼書</button><button id="toggleLabWorkspace">自由研究へ</button><div id="challengeTitle"></div><div class="learning-nav" hidden><label class="sr-only" for="learningMode">学習モード</label><select id="learningMode"><option value="free">自由設計</option><option value="syntax">構文論ゲーム</option><option value="semantics">意味論ゲーム</option></select><label class="sr-only" for="taskSelect">問題</label><select id="taskSelect" hidden></select></div><nav>
+
+
+</nav>
+
+</header>
+<main id="editorMain" hidden>
+<aside aria-label="ゲートパレット"><span class="palette-caption">結合子</span><div id="palette"></div><details id="help"><summary title="操作方法">?</summary><div>背景ドラッグ：作業領域を移動<br>Shift＋背景ドラッグ：範囲選択<br>Shift＋クリック：複数選択<br>Ctrl/Cmd＋G：グループ化して命名<br>Ctrl/Cmd＋Shift＋G：解除<br>端子ドラッグ：接続<br>Delete / Backspace：削除<br>Ctrl/Cmd＋Z：元に戻す<br>ダブルクリック：命名<br>右クリック：編集メニュー<br>入力欄のホイール：入力をスクロール</div></details></aside>
+<div id="board" tabindex="0" aria-label="回路編集キャンバス">
+<button id="addInput" class="input-add" title="命題変数を追加" aria-label="命題変数を追加">＋</button>
+<div id="signalTestPanel" hidden><div class="signal-test-heading"><strong id="signalTestProgress">入力テスト</strong><div class="signal-test-controls"><label>速さ <select id="signalSpeed"><option value="1">標準</option><option value="2">速い</option></select></label><button id="skipSignalTest">演出を省略</button><button id="stopSignalTest">中断</button></div></div><p id="signalTestMessage" role="status" aria-live="polite"></p><div id="signalTestHistory" aria-hidden="true"></div></div>
+<div id="traceInfo" role="status" hidden></div>
+<div id="zoomControls" aria-label="作業領域の拡大縮小"><button id="zoomOut" title="縮小" aria-label="縮小">−</button><button id="zoomLevel" title="100%に戻す">100%</button><button id="zoomIn" title="拡大" aria-label="拡大">＋</button><button id="zoomFit" title="回路全体を表示">全体</button></div>
+<svg id="canvas" width="100%" height="100%">
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<circle cx="1" cy="1" r="1" fill="#c7b98b44"/>
+</pattern>
+</defs>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<g id="world">
+</g>
+</svg>
+<div class="legend" id="legend"><span>━ 1 真／青</span>
+<span>┄ 0 偽／橙</span>
+<span>··· ? 未確定／灰</span>
+</div>
+</div>
+<section id="results" aria-label="作業パネル">
+<div class="inspector-heading"><div id="inspectorTabs" role="tablist" aria-label="パネルを切り替える"><button id="tabBrief" role="tab" aria-controls="inspectorBrief">依頼</button><button id="tabVerify" role="tab" aria-controls="inspectorVerify">検証</button><button id="tabExpression" role="tab" aria-controls="inspectorExpression">式</button></div><button id="inspectorCollapse" title="パネルを折りたたむ" aria-label="パネルを折りたたむ" aria-expanded="true">›</button></div>
+<div id="inspectorBody"><div id="gamePanel" hidden>
+<div id="inspectorBrief" role="tabpanel"><small id="gameCategory"></small><h2 id="gameTitle"></h2><p id="gameGoal"></p><div id="targetFormula"></div><details class="inspector-details"><summary>検証条件・作業メモ</summary><p id="gameRule"></p><small id="randomCode" hidden></small><button id="restartTask">この依頼をやり直す</button></details><details id="gameHint"><summary>ヒントを見る</summary><p id="hintText"></p></details></div>
+<div id="inspectorVerify" role="tabpanel"><div id="resultCard" hidden role="region" aria-label="判定結果"><small id="resultEyebrow"></small><h2 id="resultTitle"></h2><p id="resultExplanation"></p><div class="result-actions"><button id="nextProblem">次の問題</button><button id="continueEditing">作業を続ける</button><button id="tryCounterexample">不一致の入力を試す</button><button id="resultList">依頼受注へ</button></div></div><div id="challengeStatus" hidden></div><p id="gameFeedback" role="status" aria-live="polite"></p><div id="comparisonTable"></div></div>
+</div><div id="inspectorExpression" role="tabpanel"><small class="panel-eyebrow">いまの論理式</small><pre id="definitions"></pre><p id="status" role="status" aria-live="polite"></p></div><div id="truthPanel" hidden><small>入力を選んで確かめる</small><div id="truth"></div></div></div>
+<div id="inspectorActions"><button id="checkGame">検証する</button><button id="noWitness" hidden>反例なし</button><button id="submitCommission" hidden>提出して完了</button></div>
+</section>
+</main>
+<footer id="requestBar"><div class="request-tools"></div><div id="activeTaskBrief"><button id="currentRequest">自由研究</button><div id="taskObjective" tabindex="0" aria-label="依頼の目標" hidden></div><div id="taskCondition" tabindex="0" aria-label="今する操作と制約" hidden></div></div><button id="verifyRequest" hidden>検証</button><button id="submitRequest" hidden disabled>提出</button><button id="mailboxButton" aria-label="依頼受注を開く"><span aria-hidden="true">✉</span><span>依頼受注</span></button></footer>
+<div id="verificationPopup" role="dialog" aria-modal="true" aria-labelledby="verificationTitle" hidden><div class="verification-window"><div class="popup-heading"><h2 id="verificationTitle">検証結果</h2><button id="closeVerification" aria-label="検証結果を閉じる">×</button></div><p id="verificationSummary" role="status"></p><div id="verificationTable"></div><div class="popup-actions"><button id="verificationNoWitness" hidden>反例なし</button><button id="verificationSubmit" hidden>提出して完了</button><button id="verificationContinue">作業に戻る</button></div></div></div>
+
+<div id="researchToast" role="status" aria-live="polite" hidden></div>
+<div id="gatePicker" role="dialog" aria-label="空欄のゲートを選ぶ" hidden></div>
+<div id="context" role="menu" hidden>
+</div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<script src="logic.js">
+</script>
+<script src="state.js">
+</script>
+<script src="render.js">
+</script>
+<script src="interaction.js">
+</script>
+<script src="app.js">
+</script>
+<script src="problems.js"></script><script src="challenge-problems.js"></script><script src="extra-problems.js"></script><script src="game-engine.js"></script><script src="challenge-engine.js"></script><script src="problem-generator.js"></script><script src="game.js"></script><script src="challenge-ui.js"></script><script src="game-flow.js"></script><script src="random-ui.js"></script><script src="atelier-ui.js"></script><script src="quiet-ui.js"></script><script src="fullscreen-ui.js"></script><script src="request-workflow.js"></script><script src="request-brief.js"></script><script src="difficulty.js"></script><script src="progression-core.js"></script><script src="progression.js"></script><script src="task-brief.js"></script><script src="signal-tests.js"></script><script src="signal-animation.js"></script>
+</body>
+</html>

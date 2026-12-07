@@ -1,0 +1,16 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check scripts and run tests
+        run: |
+          for file in *.js; do node --check "$file"; done
+          for file in test.cjs game-test.cjs challenge-test.cjs extra-test.cjs random-test.cjs signal-test.cjs progression-test.cjs; do node "$file"; done

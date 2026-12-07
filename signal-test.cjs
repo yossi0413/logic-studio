@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const {LogicGraph}=require('./logic.js');
+const api=require('./game-engine.js');
+const {signalDepths,makeSignalCases}=require('./signal-tests.js');
+const g=new LogicGraph(),p=g.add('INPUT',{label:'P'}),q=g.add('INPUT',{label:'Q'}),or=g.add('OR'),out=g.add('OUTPUT');g.connect(p.id,or.id,0);g.connect(q.id,or.id,1);g.connect(or.id,out.id,0);
+const task={category:'semantics',kind:'table',inputs:['P','Q'],table:[1,1,1,0]};
+const rows=makeSignalCases(g,task,api);assert.deepEqual(rows.map(r=>r.bits),['00','01','10','11']);assert.ok(rows.every(r=>r.ok));assert.deepEqual([...signalDepths(g).values()],[0,0,1,2]);
+or.type='AND';assert.deepEqual(makeSignalCases(g,task,api).filter(r=>!r.ok).map(r=>r.bits),['01','10']);g.edges=g.edges.filter(e=>e.to!==out.id);assert.ok(makeSignalCases(g,task,api).every(r=>r.actual===null&&!r.ok));
+const h=new LogicGraph(),hq=h.add('INPUT',{label:'Q'}),hp=h.add('INPUT',{label:'P'}),imply=h.add('IMPLY'),ho=h.add('OUTPUT');h.connect(hp.id,imply.id,0);h.connect(hq.id,imply.id,1);h.connect(imply.id,ho.id,0);assert.ok(makeSignalCases(h,{category:'semantics',kind:'equivalence',inputs:['P','Q'],target:'P → Q'},api).every(r=>r.ok));
+const hunter={kind:'counterexample',inputs:['P','Q'],premises:['P → Q','Q'],conclusion:'P'};assert.deepEqual(makeSignalCases(h,hunter,api).filter(r=>r.ok).map(r=>r.labels),[{Q:true,P:false}]);
+h.edges.push({from:ho.id,to:imply.id,port:1});assert.throws(()=>signalDepths(h));
+console.log('PASS: 入力の昇順、出力一致・不一致・未確定、信号の依存順、入力順が違う式、反例候補、循環の拒否');

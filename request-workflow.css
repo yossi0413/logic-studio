@@ -1,0 +1,101 @@
+/* 上は論理、下は依頼。ボタンの名称と役割を揃える。 */
+#logicBar { grid-template-columns:minmax(170px,1fr) minmax(0,3fr) minmax(170px,1fr); }
+.logic-actions { justify-self:end; display:flex; align-items:center; gap:17px; }
+#verifyAll { white-space:nowrap; font-size:13px; padding:8px 13px; }
+#logicBar #menu { position:relative; }
+#logicBar #menu summary { color:#c8d1df; font-size:12px; padding:9px 0; white-space:nowrap; }
+#logicBar #menu > div { top:calc(100% + 8px); bottom:auto; left:auto; right:0; color:#20364d; max-height:75dvh; overflow:auto; }
+#bottomSaveState:not([data-important=true]) { display:none; }
+#verifyRequest,#submitRequest { padding:9px 15px; font-size:13px; border-radius:5px; white-space:nowrap; }
+#verifyRequest { color:#e9dfc8; background:transparent; border-color:#99815b; }
+#submitRequest { color:#f5e6be; background:#294d50; border-color:#62847d; }
+#submitRequest:disabled { opacity:.4; cursor:default; }
+#verifyRequest[hidden],#submitRequest[hidden] { display:none; }
+#currentRequest { max-width:42vw; }
+.delivery-history { margin-left:auto; padding:6px 9px; font-size:11px; color:#c6d0df; border-color:#71809775; background:#20354d; white-space:nowrap; }
+.empty-deliveries { color:#d5dce5; padding:20px; font-size:14px; }
+.additional-requests[hidden] { display:none; }
+#verificationTable[hidden] { display:none; }
+@media(max-width:700px) { #logicBar { grid-template-columns:128px minmax(0,1fr) 152px; gap:8px; padding:0 10px; } .logic-actions { gap:10px; } #verifyAll { font-size:12px; padding:7px 10px; } #requestBar { gap:5px; } #verifyRequest,#submitRequest { padding:7px 9px; font-size:12px; } #currentRequest { max-width:38vw; font-size:11px; padding:7px 3px; } #mailboxButton span:last-child { display:inline; font-size:11px; } #mailboxButton span:first-child { display:none; } #mailboxButton { padding:7px 9px; } .commission-heading { flex-wrap:wrap; gap:8px; } }
+@media(max-width:430px) { #logicBar { grid-template-columns:110px minmax(0,1fr) 129px; gap:5px; padding:0 7px; } .logic-tabs button { padding:0 9px; font-size:12px; } .logic-actions { gap:7px; } #logicBar #menu summary { font-size:11px; } #verifyAll { font-size:11px; padding:7px 8px; } #logicBar #expression { font-size:15px; } #currentRequest { max-width:32vw; } }
+
+.request-explanation { margin:18px 0; }
+.request-explanation h3 { font:600 12px system-ui,sans-serif; color:#7f6843; margin:0 0 6px; }
+.request-explanation p { font-size:14px; line-height:1.85; margin:0; color:#293d52; }
+.request-target { margin:20px 0; }
+.request-target small { display:block; color:#7f6843; font-size:12px; }
+.request-target .request-formula { margin:8px 0 15px; padding:12px 0; }
+.request-target table { width:100%; background:#faf7f0; font-size:13px; margin-top:10px; }
+.request-target th,.request-target td { padding:7px 9px; text-align:center; }
+.saved-request-note { border:1px solid #c9b37e; padding:10px 12px; font-size:12px; line-height:1.8; background:#f7eedb; }
+.fresh-request { width:100%; margin:4px 0; padding:8px; font-size:12px; background:transparent; border-color:#b4aa94; }
+.letter-hint { font-size:12px; line-height:1.8; border-top:1px solid #c8bea8; padding-top:7px; }
+.request-limit { font-size:12px; color:#6b5f48; }
+
+/* 生成した星図室を、作業キャンバスの背景としてそのまま見せる。 */
+body { background:var(--observatory-art) center / cover fixed; }
+#logicBar { background:#102139d4; }
+#requestBar { background:#102139d6; }
+#editorMain { background:transparent; }
+#board { background:#10213924; border-color:#c5aa78a0; box-shadow:0 8px 30px #06122433; }
+.node .gate-caption,.node .imply-port-label { fill:#efe1c5; stroke:#102139dc; stroke-width:4px; paint-order:stroke; }
+.group-title { fill:#efe1c5; stroke:#102139dc; }
+.group-frame { stroke:#c8b88e; }
+#hubContent { background:linear-gradient(#10223988,#10223988),var(--observatory-art) center / cover; }
+#gameHub { background:#06112270; backdrop-filter:none; }
+
+/* 背景をCSSの継承に任せず、独立した画像レイヤーで表示する。 */
+body { position:relative; isolation:isolate; background:#102139; }
+#sceneBackground { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; z-index:0; pointer-events:none; user-select:none; }
+#editorMain { position:relative; z-index:1; background:none !important; }
+#board,#canvas { background:none !important; }
+#logicBar,#requestBar { position:relative; background:#102139bd; }
+#gameHub { background:#06112255; }
+#hubContent { background:#102139b8; }
+
+.difficulty-stars { display:block; color:#9a7435; font-size:12px; letter-spacing:.055em; line-height:1.6; }
+.envelope-card .difficulty-stars { font-size:11px; margin-top:3px; }
+.letter-scroll > .difficulty-stars { margin:-5px 0 17px; }
+.envelope-stage > .difficulty-stars { margin:0 0 7px; }
+
+#signalTestPanel { position:absolute; z-index:12; top:12px; left:150px; right:150px; padding:12px 15px; border:1px solid #bca475; border-radius:8px; background:#10263deF; color:#f1e5ca; box-shadow:0 5px 25px #0004; }
+#signalTestPanel[hidden] { display:none; }
+.signal-test-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+.signal-test-heading strong { font-size:14px; }
+.signal-test-controls { display:flex; align-items:center; gap:6px; }
+.signal-test-controls label { font-size:11px; color:#c5cfdb; }
+.signal-test-controls select,.signal-test-controls button { font:11px system-ui; padding:5px 7px; border:1px solid #8a7a5e; border-radius:4px; color:#e9ddc3; background:#213b50; }
+#signalTestMessage { margin:9px 0; font-size:12px; line-height:1.6; }
+#signalTestHistory { display:flex; flex-wrap:wrap; gap:5px; }
+#signalTestHistory span { padding:3px 7px; font:12px ui-monospace,monospace; border:1px solid #607487; border-radius:4px; }
+#signalTestHistory .case-ok { color:#e0f0e9; border-color:#76a994; background:#35695b50; }
+#signalTestHistory .case-bad { color:#ffe1bd; border-color:#c49b62; background:#9c573450; }
+#signalTestHistory .case-candidate { color:#f7e7ba; border-color:#c3ac75; }
+#signalTestHistory .case-neutral { color:#acb9c8; }
+.signal-pulse { filter:drop-shadow(0 0 5px #f4e2a9); }
+.signal-node-reached .body { stroke:#e6ce97; stroke-width:2.5; filter:drop-shadow(0 0 7px #e1c68c80); }
+#logicBar[data-testing=true] #menu { pointer-events:none; opacity:.5; }
+@media(max-width:700px) { #signalTestPanel { left:12px; right:12px; top:8px; padding:10px; } .signal-test-controls { gap:4px; } #signalTestHistory span { font-size:11px; padding:2px 5px; } }
+@media(prefers-reduced-motion:reduce) { .signal-pulse { display:none; } }
+
+/* 演出中の説明は下側へ置き、式の上流を覆わない。 */
+#signalTestPanel { top:auto; bottom:12px; }
+#board[data-testing=true] #zoomControls,#board[data-testing=true] #traceInfo { visibility:hidden; }
+@media(max-width:700px) { #signalTestPanel { top:auto; bottom:8px; } }
+
+/* 進行情報は依頼受注の中だけにまとめ、編集領域を広く保つ。 */
+.research-progress{display:grid;gap:6px;margin-top:12px;padding:12px 14px;border:1px solid #bca16c77;border-radius:10px;background:#14293ce6;color:#eee4cb;text-align:left}
+.research-progress small{font-size:12px;line-height:1.5;color:#d6d9df}.research-tools{display:flex;gap:6px;flex-wrap:wrap}.research-tools span{padding:4px 8px;border:1px solid #a5b4c066;border-radius:6px;font-size:12px}.research-tools .discovered{border-color:#bca16c;color:#ffe3a3}.research-client{display:block;color:inherit;opacity:.8;font-size:12px}.research-reward{padding:10px 12px;border-left:3px solid #bca16c;background:#bca16c18;font-size:13px;line-height:1.6}
+
+#researchToast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);z-index:150;padding:14px 20px;max-width:min(560px,90vw);border:1px solid #bca16c;border-radius:10px;background:#14293cf5;color:#ffe7b2;box-shadow:0 8px 30px #0007;pointer-events:none;font-size:15px}#researchToast[hidden]{display:none}
+
+/* 目的は下段の既存依頼名に添える。左右の編集領域にはパネルを増やさない。 */
+#activeTaskBrief{flex:1;min-width:0;display:grid;gap:3px}
+#activeTaskBrief #currentRequest{max-width:100%;text-align:left;width:fit-content;padding:2px 0;font-size:12px;line-height:1.4}
+#requestBar[data-task-active=true]{height:94px;flex-basis:94px;gap:14px;padding-top:8px;padding-bottom:8px;box-sizing:border-box}
+#requestBar .request-tools:empty{display:none}
+#taskObjective{font-size:15px;line-height:1.5;color:#f7e9c9;white-space:nowrap;overflow-x:auto;scrollbar-width:thin;min-width:0;padding-bottom:2px}
+#taskCondition{font-size:12px;line-height:1.5;color:#c8d6e5;max-height:3em;overflow:auto;scrollbar-width:thin}
+#taskObjective[hidden],#taskCondition[hidden]{display:none}
+#requestBar>button{flex-shrink:0}
+@media(max-width:700px){#requestBar[data-task-active=true]{height:112px;flex-basis:112px;gap:7px}#taskObjective{font-size:13px}#taskCondition{font-size:11px}#activeTaskBrief #currentRequest{font-size:11px}#requestBar>button{font-size:12px;padding:7px 8px}#researchToast{bottom:126px}}
